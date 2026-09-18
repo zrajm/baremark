@@ -633,7 +633,19 @@
 *** TODO Should remove additional comments?
    Like CDATA, tags and odd quirky versions of <!--...-->, and <!...> and
    <?...>?
-* [68/68] FINISHED
+* [69/69] FINISHED
+** DONE Addon architecture bugfix                                       :bug:
+   CLOSED: [2026-09-18 Fri 19:00]
+   With the recursive call to in the <blockquote> rule, the metadata addon
+   extracted metadata main page heading, not from the totality of the markdown
+   text (as expected), but instead from the first blockquote, resulting in
+   incorrectly matched heading being stripped and used as the page header.
+   Not good.
+
+   The fix is to only apply addons in the global ruleset, and not in the
+   ruleset used for each subsection. Thus, we copy the rules on init (before
+   addons have been applied) and use this ruleset copy (without the addons) in
+   recursive calls.
 ** DONE Optimize `.replace()` functions                                :size:
    CLOSED: [2026-06-03 Wed 07:24]
    What I have written as:
