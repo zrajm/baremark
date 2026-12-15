@@ -1,5 +1,5 @@
 /*-*- js-indent-level: 2 -*-*/
-// Copyright 2025 by zrajm. Licenses: CC BY-SA (text), GPLv2 (code).
+// Copyright 2025-2026 by zrajm. Licenses: CC BY-SA (text), GPLv2 (code).
 import './baremark.js'
 import './uncomment.js' // or top heading might not match
 
@@ -31,7 +31,7 @@ function metaTitle(w, _, attr, title) {
   meta.titleId = (      // if setting 'title', always set 'titleId'
     attr.match(/id=(?:"([^<>"]*)"|'([^<>']*)'|([^<>"' \t]*))/) ?? []
   ).splice(1).find(x => x) ?? undefined
-  return ''
+  return w
 }
 
 //[eof]
